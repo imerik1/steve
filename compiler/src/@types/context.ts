@@ -1,6 +1,7 @@
 import type { Result } from "languify.js/rust";
 import type pino from "pino";
 import type z from "zod";
+import type { envSchema } from "~/@schema/env";
 import type { routeMethodSchema } from "~/@schema/services/server";
 import type { Handler } from "./handler";
 
@@ -10,11 +11,10 @@ type ContextApplication<Params> = {
 };
 
 type ContextSystem = {
-  payload: {
-    filename: string;
-  };
+  payload: {};
   logger: pino.Logger<never, boolean>;
   handlers: Record<string, Handler<unknown>>;
+  env: z.infer<typeof envSchema>;
 };
 
 export type Context<Params> = {

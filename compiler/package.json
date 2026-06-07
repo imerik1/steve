@@ -3,10 +3,6 @@
     "module": "src/index.ts",
     "type": "module",
     "private": true,
-    "scripts": {
-        "prebuild": "rimraf ./dist",
-        "build": "tsc -p ./tsconfig.build.json"
-    },
     "dependencies": {
         "pino": "^10.3.1"
     }

@@ -130,7 +130,7 @@ async function buildRoute(ctx: Context<Params>): Promise<Bun.Serve.Routes<undefi
 async function validate(ctx: Context<Params>) {
   const params = await readJsonAndValidate(
     serverSchema,
-    ctx.system.payload.filename,
+    ctx.system.env.PAYLOAD_PATH,
     (data) => data.service
   );
   ctx.system.logger.trace("Read parameters service");
@@ -141,7 +141,7 @@ async function validate(ctx: Context<Params>) {
 const execute = async function createServer(ctx: Context<Params>) {
   Object.assign(ctx.application, {
     logger: pino({
-      level: process.env?.LOG_LEVEL ?? "info",
+      level: ctx.system.env.LOG_LEVEL,
       base: {
         kind: "server",
       },
