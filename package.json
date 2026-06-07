@@ -1,0 +1,17 @@
+{
+    "name": "steve",
+    "private": true,
+    "workspaces": [
+        "compiler/*"
+    ],
+    "devDependencies": {
+        "@biomejs/biome": "^2.4.16",
+        "@types/bun": "latest",
+        "rimraf": "^6.1.3",
+        "typescript": "^6"
+    },
+    "dependencies": {
+        "languify.js": "^1.0.8",
+        "zod": "^4.4.3"
+    }
+}

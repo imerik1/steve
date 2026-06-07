@@ -1,0 +1,40 @@
+{
+    "version": 1,
+    "service": {
+        "kind": "server",
+        "port": 8080,
+        "headers": {
+            "trace": {}
+        },
+        "routes": {
+            "/api/:a": {
+                "GET": {
+                    "status": {
+                        "success": 200,
+                        "unknownError": 500
+                    },
+                    "response": "{{ ctx.handlers.sum }}",
+                    "handlers": [
+                        {
+                            "name": "sum",
+                            "inputs": [
+                                [
+                                    "a",
+                                    "10"
+                                ],
+                                [
+                                    "b",
+                                    "{{ ctx.request.params.a }}"
+                                ]
+                            ]
+                        }
+                    ]
+                }
+            }
+        }
+    },
+    "handlers": [
+        "sum"
+    ],
+    "databases": []
+}
