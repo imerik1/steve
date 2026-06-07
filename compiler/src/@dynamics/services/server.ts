@@ -1,6 +1,6 @@
 import { Optional } from "languify.js/java";
-import pino from "pino";
-import type z from "zod";
+import { pino } from "pino";
+import type { z } from "zod";
 import { type routeMethodSchema, serverSchema } from "~/@schema/services/server";
 import type { Context, ContextRequest } from "~/@types/context";
 import type { Service } from "~/@types/services";
@@ -83,7 +83,7 @@ async function buildRoute(ctx: Context<Params>): Promise<Bun.Serve.Routes<undefi
         [path]: {
           [method]: async (req: Bun.BunRequest, server: Bun.Server<undefined>) => {
             const traceId =
-              req.headers.get(ctx.application.params.headers.trace.key) || crypto.randomUUID();
+              req.headers.get(ctx.application.params.headers.trace.key) || Bun.randomUUIDv7();
             const ctxRequest = {
               route: route,
               request: req,

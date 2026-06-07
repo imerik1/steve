@@ -7,7 +7,7 @@
             "trace": {}
         },
         "routes": {
-            "/api/:a": {
+            "/api/:a/:b": {
                 "GET": {
                     "status": {
                         "success": 200,
@@ -20,11 +20,11 @@
                             "inputs": [
                                 [
                                     "a",
-                                    "10"
+                                    "{{ ctx.request.params.a }}"
                                 ],
                                 [
                                     "b",
-                                    "{{ ctx.request.params.a }}"
+                                    "{{ ctx.request.params.b }}"
                                 ]
                             ]
                         }
